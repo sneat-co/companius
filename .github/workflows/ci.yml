@@ -1,0 +1,30 @@
+name: Go CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    uses: strongo/cicd/.github/workflows/workflow.yml@main
+    permissions:
+      contents: write
+    secrets:
+      GH_TOKEN: ${{ secrets.SNEAT_CI_READWRITE_TOKEN }}
+    with:
+      working_directory: backend
+      GOPRIVATE: github.com/sneat-co
+      goprivate_git_host: github.com/sneat-co
+      disable-version-bumping: true
+      # Measured after moving the legacy implementation and tests: 58.8%.
+      # Keep this non-decreasing while the legacy company-creation path is
+      # replaced with a consumer-facing port.
+      min_test_coverage_percent: 58.5

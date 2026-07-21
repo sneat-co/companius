@@ -1,0 +1,9 @@
+# Companius backend
+
+Go module for Companius company models and application services.
+
+```bash
+go build ./...
+go test ./...
+golangci-lint run ./...
+```
