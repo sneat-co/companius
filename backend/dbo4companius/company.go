@@ -3,7 +3,7 @@ package dbo4companius
 import (
 	"fmt"
 
-	"github.com/dal-go/dalgo/record"
+	"github.com/dal-go/record"
 	"github.com/strongo/validation"
 )
 
