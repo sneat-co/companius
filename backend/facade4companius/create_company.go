@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/sneat-core-modules/userus/dbo4userus"
 	"github.com/sneat-co/sneat-go-core/facade"
 )
@@ -29,17 +30,17 @@ func CreateCompany(ctxWithUser facade.ContextWithUser, request CreateCompanyRequ
 		return response, fmt.Errorf("user ID is missing")
 	}
 	err = facade.RunReadwriteTransaction(ctxWithUser, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
-		key, err := dal.NewKeyWithOptions("facade4meetingus", dal.WithRandomStringID(dal.RandomLength(5)))
+		key, err := record.NewKeyWithOptions("facade4meetingus", dal.WithRandomStringID(dal.RandomLength(5)))
 		if err != nil {
 			return err
 		}
-		company := dal.NewRecordWithData(key, nil)
+		company := record.NewRecordWithData(key, nil)
 		if err = tx.Insert(ctx, company); err != nil {
 			return fmt.Errorf("failed to create company record: %w", err)
 		}
 		userKey := dbo4userus.NewUserKey(userID)
 		userData := make(map[string]any)
-		userRecord := dal.NewRecordWithData(userKey, userData)
+		userRecord := record.NewRecordWithData(userKey, userData)
 		if err = tx.Get(ctx, userRecord); err != nil {
 			return err
 		}
