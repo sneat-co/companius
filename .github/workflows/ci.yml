@@ -24,7 +24,5 @@ jobs:
       GOPRIVATE: github.com/sneat-co
       goprivate_git_host: github.com/sneat-co
       disable-version-bumping: true
-      # Measured after moving the legacy implementation and tests: 58.8%.
-      # Keep this non-decreasing while the legacy company-creation path is
-      # replaced with a consumer-facing port.
-      min_test_coverage_percent: 58.5
+      # Enforce 100% test coverage gate
+      min_test_coverage_percent: 100
