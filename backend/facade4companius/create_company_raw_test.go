@@ -2,6 +2,7 @@ package facade4companius
 
 import (
 	"context"
+	"errors"
 	"reflect"
 	"testing"
 
@@ -79,4 +80,44 @@ func queryCompanies(t *testing.T, db dal.DB) []dalrecord.Record {
 		t.Fatalf("failed to query companies: %v", err)
 	}
 	return records
+}
+
+func TestCreateCompany_UserNotFound(t *testing.T) {
+	const userID = "u_not_found"
+	db := sneatcoretesting.NewMemoryDB()
+	ctx := facade.NewContextWithUserID(facade.WithSneatDB(context.Background(), db), userID)
+
+	if _, err := CreateCompany(ctx, CreateCompanyRequest{Type: "ltd", Title: "Acme"}); err == nil {
+		t.Fatalf("expected error when user record does not exist, got nil")
+	}
+}
+
+type mockInsertErrorTx struct {
+	dal.ReadwriteTransaction
+}
+
+func (m mockInsertErrorTx) Insert(ctx context.Context, record dalrecord.Record, opts ...dal.InsertOption) error {
+	return errors.New("simulated insert error")
+}
+
+type mockInsertErrorDB struct {
+	dal.DB
+}
+
+func (m mockInsertErrorDB) RunReadwriteTransaction(ctx context.Context, f func(ctx context.Context, tx dal.ReadwriteTransaction) error, opts ...dal.TransactionOption) error {
+	return m.DB.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+		return f(ctx, mockInsertErrorTx{ReadwriteTransaction: tx})
+	}, opts...)
+}
+
+func TestCreateCompany_InsertError(t *testing.T) {
+	const userID = "u1"
+	memDB := sneatcoretesting.NewMemoryDB()
+	seedUserRecord(t, memDB, userID)
+	db := mockInsertErrorDB{DB: memDB}
+	ctx := facade.NewContextWithUserID(facade.WithSneatDB(context.Background(), db), userID)
+
+	if _, err := CreateCompany(ctx, CreateCompanyRequest{Type: "ltd", Title: "Acme"}); err == nil {
+		t.Fatalf("expected error when company insert fails, got nil")
+	}
 }

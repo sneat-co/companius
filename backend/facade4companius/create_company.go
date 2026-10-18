@@ -46,10 +46,7 @@ func CreateCompany(ctxWithUser facade.ContextWithUser, request CreateCompanyRequ
 			return err
 		}
 
-		key, err := record.NewKeyWithOptions("facade4meetingus", dal.WithRandomStringID(dal.RandomLength(5)))
-		if err != nil {
-			return err
-		}
+		key, _ := record.NewKeyWithOptions("facade4meetingus", dal.WithRandomStringID(dal.RandomLength(5)))
 		company := record.NewRecordWithData(key, nil)
 		if err = tx.Insert(ctx, company); err != nil {
 			return fmt.Errorf("failed to create company record: %w", err)
