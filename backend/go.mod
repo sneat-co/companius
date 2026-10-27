@@ -7,8 +7,8 @@ toolchain go1.27.3
 require (
 	github.com/dal-go/dalgo v0.95.4
 	github.com/dal-go/record v0.1.5
-	github.com/sneat-co/sneat-core-modules v0.104.2
-	github.com/sneat-co/sneat-go-core v0.72.0
+	github.com/sneat-co/sneat-core-modules v0.104.4
+	github.com/sneat-co/sneat-go-core v0.72.2
 	github.com/strongo/validation v0.0.17
 )
 
@@ -21,7 +21,7 @@ require (
 	github.com/mschoch/smat v0.2.0 // indirect
 	github.com/sneat-co/sneat-ext-contracts/contactus v0.12.12 // indirect
 	github.com/sneat-co/sneat-ext-contracts/media v0.1.2 // indirect
-	github.com/strongo/analytics v0.2.10 // indirect
+	github.com/strongo/analytics v0.2.12 // indirect
 	github.com/strongo/decimal v0.1.2 // indirect
 	github.com/strongo/logus v0.4.8 // indirect
 	github.com/strongo/random v0.0.3 // indirect
