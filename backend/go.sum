@@ -8,8 +8,8 @@ github.com/bots-go-framework/bots-fw-store v0.14.2 h1:j/tiJ15/ZaKg5vjcvU4nNotzWM
 github.com/bots-go-framework/bots-fw-store v0.14.2/go.mod h1:UcXrzir1gspGM7NAOThs0lP/QHPX/pWe81HK5wy7Ndo=
 github.com/crediterra/money v0.4.2 h1:jywtH44L+BwPV3Yy+VxAmvk18eayaUXfVxvz1dnk5wQ=
 github.com/crediterra/money v0.4.2/go.mod h1:v1LjiUrGIVmK0L070iz4ghVDhqVGiyd9vNX0XJOLGak=
-github.com/dal-go/dalgo v0.104.4 h1:AGKiczHQhUr1pAL82yGFpG2BjcFTX7Lbr9gECTR0tRM=
-github.com/dal-go/dalgo v0.104.4/go.mod h1:/ZIyaHFcAu70PHXf8QUlHN9e1qHuUCGESUYfvD1xnrE=
+github.com/dal-go/dalgo v0.105.0 h1:wIq3jqODGrZ+Pj6nixBJAfpHVInn7gb2ep9sQ4R02Bg=
+github.com/dal-go/dalgo v0.105.0/go.mod h1:/ZIyaHFcAu70PHXf8QUlHN9e1qHuUCGESUYfvD1xnrE=
 github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a h1:2Nx+YDFp67QSudMeLX/W/G5tWrP1tk5+H7ANR4pdK3E=
 github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a/go.mod h1:8yuL/qjLpoIv+SGjw9MHcZFv5VRAq5+4sWCqmpC0iVM=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
